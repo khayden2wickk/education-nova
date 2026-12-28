@@ -4,104 +4,378 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Education Nova</title>
+<title>Education Nova | Learn Without Limits</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f2f6ff;color:#18345f}
-header{background:#17469b;color:white;padding:22px;text-align:center}
-header h1{margin:0;font-size:27px}
-main{max-width:650px;margin:auto;padding:20px}
-.card{background:white;padding:20px;border-radius:16px;margin-bottom:17px;box-shadow:0 3px 12px #dce5f5}
-h2{color:#17469b}
-label{display:block;margin:12px 0 6px;font-weight:bold}
-input,select,button{width:100%;padding:13px;border-radius:9px;border:1px solid #cbd7ec;font-size:16px;margin:5px 0}
-button{background:#17469b;color:white;border:0;font-weight:bold;cursor:pointer}
-button:active{opacity:.8}
-.subjects{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.subjects button{background:#e7efff;color:#17469b}
-footer{text-align:center;padding:25px;color:#60738f;font-size:13px}
+:root {
+  --blue:#0756c9;
+  --dark:#092b5b;
+  --light:#edf5ff;
+  --gold:#f5bd45;
+  --white:#fff;
+}
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f4f8ff;
+  color:#17345c;
+}
+header {
+  background:white;
+  padding:14px 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  box-shadow:0 2px 12px #00000012;
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+.brand {display:flex;align-items:center;gap:10px;}
+.brand svg {width:62px;height:62px;}
+.brand h2 {margin:0;color:var(--dark);}
+.brand small {color:#6b7e99;}
+button,select,input {
+  font:inherit;
+}
+button {
+  border:0;
+  border-radius:10px;
+  padding:12px 18px;
+  background:var(--blue);
+  color:white;
+  cursor:pointer;
+  font-weight:bold;
+}
+button:hover {opacity:.88;}
+.secondary {background:#e5efff;color:var(--blue);}
+nav {display:flex;gap:8px;flex-wrap:wrap;}
+nav button {padding:10px 12px;}
+main {max-width:1100px;margin:auto;padding:28px 18px;}
+.hero {
+  background:linear-gradient(120deg,#0649a9,#1684ed);
+  color:white;
+  border-radius:22px;
+  padding:38px 25px;
+  margin-bottom:24px;
+}
+.hero h1 {font-size:clamp(30px,5vw,48px);margin:0 0 12px;}
+.hero p {font-size:17px;line-height:1.6;max-width:650px;}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:16px;
+}
+.card {
+  background:white;
+  padding:22px;
+  border-radius:16px;
+  box-shadow:0 4px 18px #163b6710;
+}
+.card h3 {color:var(--dark);margin-top:5px;}
+.card p {line-height:1.5;color:#60738e;}
+.icon {font-size:32px;}
+section {margin:25px 0;}
+input,select {
+  width:100%;
+  padding:13px;
+  border:1px solid #cbd9ec;
+  border-radius:9px;
+  margin:8px 0 15px;
+  background:white;
+}
+label {font-weight:bold;}
+.hidden {display:none!important;}
+#login {
+  max-width:470px;
+  margin:45px auto;
+}
+#login .card {padding:28px;}
+.notice {
+  background:#fff7df;
+  border:1px solid #f1d58c;
+  padding:12px;
+  border-radius:10px;
+  font-size:13px;
+  line-height:1.5;
+}
+footer {
+  text-align:center;
+  padding:30px;
+  color:#71819a;
+}
+.result {font-weight:bold;margin-top:12px;}
+hr {border:0;border-top:1px solid #e4ebf5;margin:20px 0;}
+@media(max-width:650px) {
+  header {align-items:flex-start;flex-direction:column;}
+  nav {width:100%;}
+  nav button {flex:1;}
+}
 </style>
 </head>
 <body>
+
 <header>
-<h1>🎓 Education Nova</h1>
-<p>Learn Smarter. Study Harder. Achieve More.</p>
+  <div class="brand">
+    <!-- Education Nova E&N logo -->
+    <svg viewBox="0 0 120 120" role="img" aria-label="Education Nova E and N graduation cap logo">
+      <path d="M12 48 L60 29 L108 48 L60 67 Z"
+        fill="#0756c9" stroke="#092b5b" stroke-width="3"/>
+      <path d="M29 57 L29 70 Q60 91 91 70 L91 57"
+        fill="#f5bd45" stroke="#092b5b" stroke-width="2"/>
+      <path d="M105 49 L105 76" stroke="#f5bd45" stroke-width="4"/>
+      <circle cx="105" cy="80" r="5" fill="#f5bd45"/>
+      <path d="M18 80 Q39 69 60 85 Q81 69 102 80 L102 105 Q81 94 60 108 Q39 94 18 105 Z"
+        fill="white" stroke="#0756c9" stroke-width="3"/>
+      <path d="M60 85 L60 108" stroke="#0756c9" stroke-width="2"/>
+      <text x="60" y="99" font-size="12" font-weight="bold"
+        text-anchor="middle" fill="#0756c9">E&amp;N</text>
+    </svg>
+    <div>
+      <h2>Education Nova</h2>
+      <small>Learn Without Limits</small>
+    </div>
+  </div>
+  <nav id="navigation" class="hidden">
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('subjects')">Subjects</button>
+    <button onclick="showPage('exams')">Exams</button>
+    <button onclick="showPage('notes')">Notes</button>
+    <button onclick="showPage('tutor')">Tutor</button>
+  </nav>
 </header>
+
 <main>
-<section class="card">
-<h2>Welcome to Education Nova!</h2>
-<p>Your personal learning journey starts here.</p>
-<label>Your name</label>
-<input id="student" placeholder="Enter your name">
-<label>Select your grade</label>
-<select id="grade">
-<option>Kindergarten</option>
-<option>Grade 1</option><option>Grade 2</option>
-<option>Grade 3</option><option>Grade 4</option>
-<option>Grade 5</option><option>Grade 6</option>
-<option>Grade 7</option><option>Grade 8</option>
-<option>Grade 9</option><option>Grade 10</option>
-<option>Grade 11</option><option>Grade 12</option>
-</select>
-<button onclick="welcome()">Enter Education Nova</button>
-<h3 id="greeting"></h3>
-</section>
+  <!-- SIGN IN -->
+  <section id="login">
+    <div class="card">
+      <div style="text-align:center">
+        <div class="icon">🎓</div>
+        <h1>Welcome to Education Nova</h1>
+        <p>Sign in to start your learning journey.</p>
+      </div>
+      <form id="loginForm">
+        <label for="studentName">Your name</label>
+        <input id="studentName" required placeholder="Enter your name">
 
-<section class="card">
-<h2>📚 Choose a subject</h2>
-<div class="subjects">
-<button onclick="study('Mathematics')">Mathematics</button>
-<button onclick="study('English')">English</button>
-<button onclick="study('Science')">Science</button>
-<button onclick="study('Health Science')">Health Science</button>
-<button onclick="study('History')">History</button>
-<button onclick="study('Geography')">Geography</button>
-<button onclick="study('Social Studies')">Social Studies</button>
-<button onclick="study('Computer Studies')">Computer Studies</button>
-<button onclick="study('Religious Studies')">Religious Studies</button>
-<button onclick="study('Physical Education')">Physical Education</button>
-</div>
-<p id="chosen"></p>
-</section>
+        <label for="email">Email address</label>
+        <input id="email" type="email" required placeholder="Enter your email">
 
-<section class="card">
-<h2>🤖 Nova AI Assistant</h2>
-<p>Ask for help with your schoolwork.</p>
-<input id="question" placeholder="What would you like help with?">
-<button onclick="askNova()">Ask Nova AI</button>
-<p id="answer"></p>
-</section>
+        <label for="birthday">Date of birth</label>
+        <input id="birthday" type="date" required>
 
-<section class="card">
-<h2>👩‍🏫 Tutor</h2>
-<p>Get step-by-step lessons and extra practice.</p>
-<button onclick="alert(window.open("https://chatgpt.com/", "_blank");'">Open Tutor</button>
-</section>
+        <label for="grade">Choose your grade</label>
+        <select id="grade" required>
+          <option value="">Select your grade</option>
+          <option>Kindergarten</option>
+          <option>Grade 1</option><option>Grade 2</option>
+          <option>Grade 3</option><option>Grade 4</option>
+          <option>Grade 5</option><option>Grade 6</option>
+          <option>Grade 7</option><option>Grade 8</option>
+          <option>Grade 9</option><option>Grade 10</option>
+          <option>Grade 11</option><option>Grade 12</option>
+        </select>
 
-<section class="card">
-<h2>📝 Examination Centre</h2>
-<p>Get ready for your school examinations.</p>
-<button onclick="alert('window.open("https://chatgpt.com/", "_blank");)">Practice exams</button>
-</section>
+        <div class="notice">
+          <strong>Age requirement:</strong> You must be at least 13
+          years old to use this demonstration website.
+        </div>
+        <p></p>
+        <button type="submit" style="width:100%">Enter Education Nova</button>
+      </form>
+      <p id="loginMessage" class="result"></p>
+      <small>This demo does not verify email ownership or create a secure account.</small>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <div id="dashboard" class="hidden">
+    <section id="home" class="page">
+      <div class="hero">
+        <h1 id="welcome">Welcome to Education Nova!</h1>
+        <p>Your learning journey starts here. Study smarter, prepare
+        for exams, and discover what you can achieve.</p>
+        <button onclick="showPage('subjects')" style="background:#f5bd45;color:#092b5b">
+          Start Learning
+        </button>
+      </div>
+
+      <h2>Your Learning Dashboard</h2>
+      <p id="studentInfo"></p>
+      <div class="grid">
+        <div class="card">
+          <div class="icon">🤖</div>
+          <h3>Nova AI</h3>
+          <p>Get help with homework and school subjects.</p>
+          <button onclick="openNova()">Ask Nova AI</button>
+        </div>
+        <div class="card">
+          <div class="icon">📚</div>
+          <h3>Study Centre</h3>
+          <p>Explore school subjects and learning topics.</p>
+          <button onclick="showPage('subjects')">Explore Subjects</button>
+        </div>
+        <div class="card">
+          <div class="icon">📝</div>
+          <h3>Practice Exams</h3>
+          <p>Test your knowledge with practice questions.</p>
+          <button onclick="showPage('exams')">Take a Test</button>
+        </div>
+        <div class="card">
+          <div class="icon">👩‍🏫</div>
+          <h3>Nova Tutor</h3>
+          <p>Get guidance with your schoolwork.</p>
+          <button onclick="showPage('tutor')">Meet Your Tutor</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUBJECTS -->
+    <section id="subjects" class="page hidden">
+      <h1>📚 School Subjects</h1>
+      <p>Choose a subject to begin studying.</p>
+      <div class="grid">
+        <div class="card"><div class="icon">➗</div><h3>Mathematics</h3><p>Numbers, fractions, algebra and more.</p><button onclick="subjectHelp('Mathematics')">Study</button></div>
+        <div class="card"><div class="icon">🔬</div><h3>Science</h3><p>Explore the world around you.</p><button onclick="subjectHelp('Science')">Study</button></div>
+        <div class="card"><div class="icon">📖</div><h3>English</h3><p>Grammar, reading and writing.</p><button onclick="subjectHelp('English')">Study</button></div>
+        <div class="card"><div class="icon">🌍</div><h3>Social Studies</h3><p>History, geography and society.</p><button onclick="subjectHelp('Social Studies')">Study</button></div>
+        <div class="card"><div class="icon">✝️</div><h3>Religious Studies</h3><p>Bible-based learning and scripture study.</p><button onclick="subjectHelp('Bible-based Religious Studies')">Study</button></div>
+        <div class="card"><div class="icon">💻</div><h3>Information Technology</h3><p>Computers and digital skills.</p><button onclick="subjectHelp('Information Technology')">Study</button></div>
+        <div class="card"><div class="icon">🏥</div><h3>Health Science</h3><p>Learn about health and the human body.</p><button onclick="subjectHelp('Health Science')">Study</button></div>
+        <div class="card"><div class="icon">🎨</div><h3>Creative Arts</h3><p>Art, creativity and expression.</p><button onclick="subjectHelp('Creative Arts')">Study</button></div>
+      </div>
+    </section>
+
+    <!-- EXAMS -->
+    <section id="exams" class="page hidden">
+      <h1>📝 Practice Examination</h1>
+      <div class="card">
+        <h3>Mathematics Quick Quiz</h3>
+        <p>Question 1: What is 8 × 7?</p>
+        <button class="secondary" onclick="checkAnswer(54)">54</button>
+        <button class="secondary" onclick="checkAnswer(56)">56</button>
+        <button class="secondary" onclick="checkAnswer(64)">64</button>
+        <p id="quizResult" class="result"></p>
+        <hr>
+        <p>More practice exams will be added as the learning centre grows.</p>
+      </div>
+    </section>
+
+    <!-- NOTES -->
+    <section id="notes" class="page hidden">
+      <h1>📒 Study Notes</h1>
+      <div class="grid">
+        <div class="card"><h3>Mathematics</h3><p>Remember: BODMAS tells you the order to solve operations.</p></div>
+        <div class="card"><h3>Science</h3><p>Science helps us understand living things and the natural world.</p></div>
+        <div class="card"><h3>English</h3><p>A sentence begins with a capital letter and ends with punctuation.</p></div>
+        <div class="card"><h3>Social Studies</h3><p>Geography is the study of places and the Earth's features.</p></div>
+      </div>
+    </section>
+
+    <!-- TUTOR -->
+    <section id="tutor" class="page hidden">
+      <h1>👩‍🏫 Nova Tutor</h1>
+      <div class="card">
+        <h3>Your learning helper</h3>
+        <p>Need help understanding a topic? Open ChatGPT to ask for
+        step-by-step explanations and study support.</p>
+        <button onclick="openNova()">Open Study Helper</button>
+        <p><small>This opens ChatGPT separately. It is not an embedded tutor.</small></p>
+      </div>
+    </section>
+  </div>
 </main>
+
 <footer>
-Education Nova<br>
-Created and developed by Khayden Bessye
+  <strong>Education Nova</strong><br>
+  Learn Without Limits<br><br>
+  Developed by Khayden Bessye<br>
+  © 2026 Education Nova
 </footer>
+
 <script>
-function welcome(){
-let n=document.getElementById('student').value.trim();
-let g=document.getElementById('grade').value;
-if(!n){alert('Please enter your name!');return}
-document.getElementById('greeting').textContent='Welcome, '+n+'! You are in '+g+'.';
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(section => {
+    section.classList.add("hidden");
+  });
+  document.getElementById(page).classList.remove("hidden");
+  window.scrollTo(0,0);
 }
-function study(s){
-document.getElementById('chosen').textContent='You selected '+s+'.';
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("studentName").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const birthday = document.getElementById("birthday").value;
+  const grade = document.getElementById("grade").value;
+
+  if (!name || !email || !birthday || !grade) {
+    document.getElementById("loginMessage").textContent =
+      "Please complete every field.";
+    return;
+  }
+
+  const birthDate = new Date(birthday + "T00:00:00");
+  const today = new Date();
+  let age = today.getFullYear() - birthDate.getFullYear();
+  const month = today.getMonth() - birthDate.getMonth();
+
+  if (month < 0 || (month === 0 && today.getDate() < birthDate.getDate())) {
+    age--;
+  }
+
+  if (birthDate > today || age < 13) {
+    document.getElementById("loginMessage").textContent =
+      "Sorry! You must be at least 13 years old to enter.";
+    return;
+  }
+
+  sessionStorage.setItem("novaName", name);
+  sessionStorage.setItem("novaGrade", grade);
+
+  enterDashboard(name, grade);
+});
+
+function enterDashboard(name, grade) {
+  document.getElementById("login").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+  document.getElementById("navigation").classList.remove("hidden");
+  document.getElementById("welcome").textContent = "Welcome, " + name + "!";
+  document.getElementById("studentInfo").textContent =
+    "Your selected grade: " + grade;
+  showPage("home");
 }
-function askNova(){
-let q=document.getElementById('question').value.trim();
-if(!q){alert('Please type a question!');return}
-document.getElementById('answer').textContent='Your question: '+q+'. window.open("https://chatgpt.com/", "_blank");;
+
+function openNova() {
+  window.open("https://chatgpt.com/", "_blank");
+}
+
+function subjectHelp(subject) {
+  window.open(
+    "https://chatgpt.com/?q=" +
+    encodeURIComponent("Help me study " + subject +
+    " as a student. Explain it step by step."),
+    "_blank"
+  );
+}
+
+function checkAnswer(answer) {
+  const result = document.getElementById("quizResult");
+  if (answer === 56) {
+    result.textContent = "Correct! Great job! 🎉";
+    result.style.color = "green";
+  } else {
+    result.textContent = "Not quite. Try again!";
+    result.style.color = "red";
+  }
+}
+
+const savedName = sessionStorage.getItem("novaName");
+const savedGrade = sessionStorage.getItem("novaGrade");
+if (savedName && savedGrade) {
+  enterDashboard(savedName, savedGrade);
 }
 </script>
 </body>
