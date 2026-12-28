@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Education Nova</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f2f6ff;color:#18345f}
+header{background:#17469b;color:white;padding:22px;text-align:center}
+header h1{margin:0;font-size:27px}
+main{max-width:650px;margin:auto;padding:20px}
+.card{background:white;padding:20px;border-radius:16px;margin-bottom:17px;box-shadow:0 3px 12px #dce5f5}
+h2{color:#17469b}
+label{display:block;margin:12px 0 6px;font-weight:bold}
+input,select,button{width:100%;padding:13px;border-radius:9px;border:1px solid #cbd7ec;font-size:16px;margin:5px 0}
+button{background:#17469b;color:white;border:0;font-weight:bold;cursor:pointer}
+button:active{opacity:.8}
+.subjects{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.subjects button{background:#e7efff;color:#17469b}
+footer{text-align:center;padding:25px;color:#60738f;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+<h1>🎓 Education Nova</h1>
+<p>Learn Smarter. Study Harder. Achieve More.</p>
+</header>
+<main>
+<section class="card">
+<h2>Welcome to Education Nova!</h2>
+<p>Your personal learning journey starts here.</p>
+<label>Your name</label>
+<input id="student" placeholder="Enter your name">
+<label>Select your grade</label>
+<select id="grade">
+<option>Kindergarten</option>
+<option>Grade 1</option><option>Grade 2</option>
+<option>Grade 3</option><option>Grade 4</option>
+<option>Grade 5</option><option>Grade 6</option>
+<option>Grade 7</option><option>Grade 8</option>
+<option>Grade 9</option><option>Grade 10</option>
+<option>Grade 11</option><option>Grade 12</option>
+</select>
+<button onclick="welcome()">Enter Education Nova</button>
+<h3 id="greeting"></h3>
+</section>
+
+<section class="card">
+<h2>📚 Choose a subject</h2>
+<div class="subjects">
+<button onclick="study('Mathematics')">Mathematics</button>
+<button onclick="study('English')">English</button>
+<button onclick="study('Science')">Science</button>
+<button onclick="study('Health Science')">Health Science</button>
+<button onclick="study('History')">History</button>
+<button onclick="study('Geography')">Geography</button>
+<button onclick="study('Social Studies')">Social Studies</button>
+<button onclick="study('Computer Studies')">Computer Studies</button>
+<button onclick="study('Religious Studies')">Religious Studies</button>
+<button onclick="study('Physical Education')">Physical Education</button>
+</div>
+<p id="chosen"></p>
+</section>
+
+<section class="card">
+<h2>🤖 Nova AI Assistant</h2>
+<p>Ask for help with your schoolwork.</p>
+<input id="question" placeholder="What would you like help with?">
+<button onclick="askNova()">Ask Nova AI</button>
+<p id="answer"></p>
+</section>
+
+<section class="card">
+<h2>👩‍🏫 Tutor</h2>
+<p>Get step-by-step lessons and extra practice.</p>
+<button onclick="alert('Your Tutor section is coming soon!')">Open Tutor</button>
+</section>
+
+<section class="card">
+<h2>📝 Examination Centre</h2>
+<p>Get ready for your school examinations.</p>
+<button onclick="alert('Practice examinations are coming soon!')">Practice exams</button>
+</section>
+</main>
+<footer>
+Education Nova<br>
+Created and developed by Khayden Bessye
+</footer>
+<script>
+function welcome(){
+let n=document.getElementById('student').value.trim();
+let g=document.getElementById('grade').value;
+if(!n){alert('Please enter your name!');return}
+document.getElementById('greeting').textContent='Welcome, '+n+'! You are in '+g+'.';
+}
+function study(s){
+document.getElementById('chosen').textContent='You selected '+s+'.';
+}
+function askNova(){
+let q=document.getElementById('question').value.trim();
+if(!q){alert('Please type a question!');return}
+document.getElementById('answer').textContent='Your question: '+q+'. Nova AI will be connected here soon!';
+}
+</script>
+</body>
+</html>
